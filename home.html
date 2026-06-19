@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arbitrage Mining</title>
+    <link rel="stylesheet" href="home.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .navbar {
+            position: relative;
+        }
+
+        .navbar-nav .nav-item {
+            margin-right: 20px;
+        }
+
+        .navbar-nav .nav-item .nav-link {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-nav .nav-item .nav-link i {
+            margin-right: 8px;
+        }
+
+        .btn-signin {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #1d7b95;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        .btn-signin:hover {
+            background-color: #00a3cc;
+        }
+
+        .btn-register {
+            position: absolute;
+            top: 20px;
+            right: 120px;
+            background-color: #00c6ff;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        .btn-register:hover {
+            background-color: #00a3cc;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="whole">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#" style="font-family: Lucida Calligraphy;">MINERS</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="home.html"><i class="fas fa-home"></i> HOME</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="features.html"><i class="fas fa-cogs"></i> FEATURES</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#pricing"><i class="fas fa-tags"></i> PRICING</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html"><i class="fas fa-info-circle"></i> ABOUT US</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html"><i class="fas fa-envelope"></i> CONTACT</a>
+                        </li>
+                        <!-- Sign In/Log In Button -->
+                        <li class="nav-item">
+                            <a href="log.html" class="btn btn-signin">Sign In / Log In</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+
+
+        <div class="ticker"><span id="cryptoTicker">Loading crypto prices...</span></div>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Maximize Profits with Arbitrage Mining</h1>
+                <p class="lead mt-3">AI-driven crypto arbitrage across multiple exchanges</p>
+                <a href="get.html" class="btn btn-primary mt-4">Get Started</a>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="py-5" style="color:rgb(147, 196, 238)">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <i class="fas fa-robot icon-feature"></i>
+                        <h4 class="mt-3">AI Powered</h4>
+                        <p>Leverages machine learning for optimal trades in real-time.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-chart-line icon-feature"></i>
+                        <h4 class="mt-3">High Returns</h4>
+                        <p>Finds and executes the most profitable arbitrage opportunities.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-shield-alt icon-feature"></i>
+                        <h4 class="mt-3">Secure</h4>
+                        <p>Bank-grade encryption and multi-layer security.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section id="pricing" class="py-5 bg-light">
+            <div class="container text-center">
+                <h2>Flexible Pricing Plans</h2>
+                <p class="text-muted mb-5">Choose a plan that works best for you.</p>
+                <div class="row justify-content-center g-4">
+
+                    <!-- Monthly Plan -->
+                    <div class="col-md-5">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">Pro Plan - Monthly</h5>
+                                <h6 class="card-price">$49 <small class="text-muted">/ month</small></h6>
+                                <ul class="list-unstyled mt-3 mb-4">
+                                    <li>✅ Unlimited arbitrage trades</li>
+                                    <li>✅ Real-time market signals</li>
+                                    <li>✅ AI-powered profit prediction</li>
+                                    <li>✅ 24/7 customer support</li>
+                                    <li>✅ Exchange integration tools</li>
+                                </ul>
+                                <a href="#" class="btn btn-primary w-100">Subscribe Monthly</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yearly Plan -->
+                    <div class="col-md-5">
+                        <div class="card border-success shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title text-success">Pro Plan - Yearly</h5>
+                                <h6 class="card-price text-success">$499 <small class="text-muted">/ year</small></h6>
+                                <ul class="list-unstyled mt-3 mb-4">
+                                    <li>✅ All monthly features</li>
+                                    <li>✅ Priority support</li>
+                                    <li>✅ 2 months free (save $89!)</li>
+                                    <li>✅ Early access to beta tools</li>
+                                    <li>✅ Dedicated account manager</li>
+                                </ul>
+                                <a href="#" class="btn btn-success w-100">Subscribe Yearly</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container" style="color:rgb(147, 196, 238)">
+                <p class="mb-0">&copy; 2025 Arbitrage Mining. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    </div>
+</body>
+
+</html>

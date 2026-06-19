@@ -1,0 +1,75 @@
+body.light-mode {
+    background-color: #f8f9fa;
+    color: #212529;
+}
+
+body.dark-mode {
+    background-color: #212529;
+    color: #f8f9fa;
+}
+
+.dark-mode .card {
+    background-color: #2c2f33;
+    color: white;
+}
+
+.highlight {
+    background-color: #d1e7dd !important;
+}
+
+.dark-mode .highlight {
+    background-color: #28a7453d !important;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard,
+.miner,
+.connect-wallet {
+    padding: 2rem;
+    margin: 2rem;
+    background: #1e293b;
+    border-radius: 12px;
+}
+
+.stats,
+.wallets,
+.profit-chart {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1;
+    padding: 1rem;
+    background: #334155;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.btc-list {
+    list-style: none;
+    padding: 0;
+}
+
+.btc-list li {
+    padding: 0.5rem;
+    background: #475569;
+    margin: 0.25rem 0;
+    border-radius: 6px;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    border: none;
+    background: #0ea5e9;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}

@@ -1,0 +1,155 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-image: url('https://img.freepik.com/free-vector/background-realistic-abstract-technology-particle_23-2148431735.jpg?semt=ais_hybrid&w=740');
+    color: aliceblue;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.hero {
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+}
+
+.features i {
+    font-size: 2rem;
+    color: #009ffd;
+}
+
+footer {
+    padding: 20px 0;
+    text-align: center;
+}
+
+.ticker {
+    background-color: #f1f1f1;
+    padding: 10px 0;
+    font-weight: bold;
+    text-align: center;
+    color:white;
+}
+/* General transitions */
+a, button, .card, .nav-link {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Navbar fade-in */
+.navbar {
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: fadeDown 1s ease forwards;
+}
+
+/* Hero animation */
+.hero h1, .hero p, .hero a {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards;
+}
+
+.hero h1 {
+    animation-delay: 0.2s;
+}
+.hero p {
+    animation-delay: 0.4s;
+}
+.hero a {
+    animation-delay: 0.6s;
+}
+
+/* Features zoom-in */
+#features .col-md-4 {
+    transform: scale(0.95);
+    opacity: 0;
+    animation: zoomIn 0.8s ease forwards;
+}
+
+#features .col-md-4:nth-child(1) {
+    animation-delay: 0.2s;
+}
+#features .col-md-4:nth-child(2) {
+    animation-delay: 0.4s;
+}
+#features .col-md-4:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+/* Pricing card hover */
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* Crypto ticker scroll */
+.ticker {
+    background: #111;
+    color: #fff;
+    padding: 10px;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+}
+
+.ticker::before, .ticker::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 100%;
+    z-index: 2;
+}
+
+.ticker span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scrollTicker 15s linear infinite;
+}
+
+/* Animations */
+@keyframes fadeDown {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes scrollTicker {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+.ticker span:hover {
+    animation-play-state: paused;
+    cursor: pointer;
+}
+.ticker {
+    background-color:black;
+    padding: 10px 0;
+    font-weight: bold;
+    text-align: center;
+    color:  #f1f1f1;
+    font-family: 'poppins', sans-serif;
+}

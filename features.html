@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoGlacie Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* General Reset and Styling */
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #f4f7fb;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Dark Mode Styling */
+    body.dark-mode {
+      background: #121212;
+      color: #d3d3d3;
+    }
+
+    /* Dashboard Section */
+    .dashboard {
+      padding: 40px;
+      background: #ffffff;
+      margin: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    body.dark-mode .dashboard {
+      background: #1e1e1e;
+      color: #d3d3d3;
+    }
+
+    .dashboard h2 {
+      font-size: 2rem;
+      color: #2a3d4e;
+      margin-bottom: 20px;
+    }
+
+    body.dark-mode .dashboard h2 {
+      color: #ffffff;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .card {
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      padding: 20px;
+      width: 23%;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      animation: fadeIn 1.2s forwards;
+    }
+
+    body.dark-mode .card {
+      background-color: #333;
+      color: #d3d3d3;
+      box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .card strong {
+      font-size: 1.2rem;
+      color: #4e73df;
+    }
+
+    body.dark-mode .card strong {
+      color: #d3d3d3;
+    }
+
+    /* Miner Section */
+    .miner {
+      padding: 40px;
+      background: #ffffff;
+      margin: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      animation: fadeIn 1.5s forwards;
+    }
+
+    body.dark-mode .miner {
+      background: #333;
+    }
+
+    .miner h2 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #2a3d4e;
+    }
+
+    body.dark-mode .miner h2 {
+      color: #d3d3d3;
+    }
+
+    .btc-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .btc-list li {
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #f0f0f0;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+    }
+
+    body.dark-mode .btc-list li {
+      background: #444;
+      color: #d3d3d3;
+    }
+
+    /* Connect Wallet Section */
+    .connect-wallet {
+      padding: 40px;
+      background: #ffffff;
+      margin: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+    }
+
+    body.dark-mode .connect-wallet {
+      background: #333;
+      color: #d3d3d3;
+    }
+
+    .connect-wallet button {
+      background: #4e73df;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+      animation: buttonAnimation 1s forwards;
+    }
+
+    .connect-wallet button:hover {
+      background: #2a3d4e;
+    }
+
+    /* Dark Mode Toggle Styles */
+    #darkModeToggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      color: black;
+      border: none;
+      font-size: 1.5rem;
+      padding: 10px 14px;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 999;
+      animation: buttonAnimation 0.5s forwards;
+    }
+
+    body.dark-mode #darkModeToggle {
+      background: black;
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Fade-in Animation */
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Button Animation */
+    @keyframes buttonAnimation {
+      0% {
+        transform: scale(0);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .stats {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .card {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .btc-list li {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* Swap Features Section */
+    .swap-features {
+      padding: 40px;
+      background: #ffffff;
+      margin: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 2s forwards;
+    }
+
+    body.dark-mode .swap-features {
+      background: #1e1e1e;
+      color: #d3d3d3;
+    }
+
+    .feature-card {
+      background-color: #f9f9f9;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      opacity: 0;
+      animation: fadeIn 2.5s forwards;
+    }
+
+    body.dark-mode .feature-card {
+      background-color: #2c2c2c;
+      color: #d3d3d3;
+      box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Dark Mode Toggle -->
+  <button id="darkModeToggle" onclick="toggleDarkMode()">🌙</button>
+
+  <!-- Dashboard Section -->
+  <section class="dashboard">
+    <h2>CryptoGlacie Dashboard</h2>
+    <div class="stats">
+      <div class="card">Profit: <strong>$4712.03</strong></div>
+      <div class="card">Crypto: <strong>$1003.91</strong></div>
+      <div class="card">Pre-Tradofits: <strong>$1,172,325.47</strong></div>
+    </div>
+    <div class="stats">
+      <div class="card">Takes Trade In: <strong>$20B</strong></div>
+      <div class="card">Crypto Exchange: <strong>$8.93</strong></div>
+      <div class="card">Monthly Profit: <strong>$1.0914</strong></div>
+    </div>
+  </section>
+
+  <!-- Miner Section -->
+  <section class="miner">
+    <h2>Gone Wallet Miner</h2>
+    <p>While you were away, mining was still running. We disabled the account of verified wallets for optimization
+      purposes.</p>
+    <ul class="btc-list" id="btc-results">
+      <li>
+        <span>BTC Wallet 1</span>
+        <span>$15,000</span>
+      </li>
+      <li>
+        <span>BTC Wallet 2</span>
+        <span>$10,200</span>
+      </li>
+      <li>
+        <span>BTC Wallet 3</span>
+        <span>$7,500</span>
+      </li>
+    </ul>
+  </section>
+  <!-- Cross-Chain Swap Features Section -->
+
+  <section class="swap-features">
+    <h2 class="text-center mb-4">Cross-Chain Swap Advantages</h2>
+    <div class="row justify-content-center">
+      <div class="col-md-5 mb-4">
+        <div class="feature-card p-4 text-center">
+          <h5>Seamless Cross-Chain Swaps</h5>
+          <p>Execute transactions effortlessly between different blockchains with cutting-edge technology.</p>
+        </div>
+      </div>
+      <div class="col-md-5 mb-4">
+        <div class="feature-card p-4 text-center">
+          <h5>Profit from Market Inefficiencies</h5>
+          <p>Buy from lower markets and sell in higher ones, earning potential margins of 10%–20%.</p>
+        </div>
+      </div>
+      <div class="col-md-5 mb-4">
+        <div class="feature-card p-4 text-center">
+          <h5>Zero Commission Fees</h5>
+          <p>Enjoy a 0% commission rate on every swap, maximizing your earnings on every trade.</p>
+        </div>
+      </div>
+      <div class="col-md-5 mb-4">
+        <div class="feature-card p-4 text-center">
+          <h5>Advanced Insights</h5>
+          <p>Access real-time market analysis, portfolio statistics, and a detailed transaction history for smarter
+            decisions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Connect Wallet Section -->
+  <section class="connect-wallet">
+    <h2>Connect Wallet</h2>
+    <p>Select a wallet to connect:</p>
+
+    <div class="wallet-options">
+      <!-- MetaMask Connection -->
+      <button onclick="connectMetaMask()">Connect with MetaMask</button>
+
+      <!-- Trust Wallet via WalletConnect -->
+      <button onclick="connectTrustWallet()">Connect with Trust Wallet</button>
+
+      <!-- WalletConnect for other wallets -->
+      <button onclick="connectWalletConnect()">Connect with WalletConnect</button>
+    </div>
+
+    <p id="walletAddress" style="margin-top: 1rem;"></p>
+  </section>
+
+  <script>
+    // Dark Mode Toggle Function
+    function toggleDarkMode() {
+      const body = document.body;
+      const toggleBtn = document.getElementById('darkModeToggle');
+      body.classList.toggle('dark-mode');
+      if (body.classList.contains('dark-mode')) {
+        toggleBtn.innerHTML = '☀️';
+      } else {
+        toggleBtn.innerHTML = '🌙';
+      }
+    }
+
+    // MetaMask Connection
+    async function connectMetaMask() {
+      if (typeof window.ethereum !== 'undefined') {
+        try {
+          const accounts = await ethereum.request({ method: 'eth_requestAccounts' });
+          const walletAddress = accounts[0];
+          document.getElementById('walletAddress').textContent = 'MetaMask Wallet Connected: ' + walletAddress;
+        } catch (error) {
+          document.getElementById('walletAddress').textContent = 'Error connecting MetaMask wallet';
+        }
+      } else {
+        alert('MetaMask is not installed. Please install it to connect your wallet.');
+      }
+    }
+
+    // Trust Wallet Connection (via WalletConnect)
+    function connectTrustWallet() {
+      if (typeof window.WalletConnectProvider !== 'undefined') {
+        const provider = new WalletConnectProvider({
+          infuraId: "YOUR_INFURA_ID"
+        });
+
+        provider.enable().then(accounts => {
+          const walletAddress = accounts[0];
+          document.getElementById('walletAddress').textContent = 'Trust Wallet Connected: ' + walletAddress;
+        }).catch(error => {
+          document.getElementById('walletAddress').textContent = 'Error connecting Trust Wallet';
+        });
+      } else {
+        alert('WalletConnect is not supported. Please install a compatible wallet.');
+      }
+    }
+
+    // Generic WalletConnect function for other wallets
+    function connectWalletConnect() {
+      if (typeof window.WalletConnectProvider !== 'undefined') {
+        const provider = new WalletConnectProvider({
+          infuraId: "YOUR_INFURA_ID"
+        });
+
+        provider.enable().then(accounts => {
+          const walletAddress = accounts[0];
+          document.getElementById('walletAddress').textContent = 'WalletConnect Wallet Connected: ' + walletAddress;
+        }).catch(error => {
+          document.getElementById('walletAddress').textContent = 'Error connecting WalletConnect wallet';
+        });
+      } else {
+        alert('WalletConnect is not supported. Please install a compatible wallet.');
+      }
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3-provider"></script>
+</body>
+
+</html>
